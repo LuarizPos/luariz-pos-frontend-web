@@ -33,3 +33,6 @@ package-lock.json
 
 # cache
 .eslintcache
+
+# vite
+/dist
