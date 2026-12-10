@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ProductImage } from '@/components/product-image'
 import { useProductsByCategory } from '@/queries/products'
 import { useCategories } from '@/queries/categories'
 import {
@@ -30,26 +31,21 @@ function ProductCard({ product }: { product: Product }) {
       type="button"
       onClick={() => toggleItem(product)}
       aria-pressed={selected}
-      className={`flex flex-col gap-2 rounded-xl border p-3 text-left transition-colors ${
+      className={`flex min-h-44 touch-manipulation flex-col gap-2 rounded-xl border p-3 text-left transition-colors active:bg-muted ${
         selected ? 'border-primary bg-primary/5' : 'hover:bg-muted/50'
       }`}
     >
-      {product.image ? (
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-24 w-full rounded-lg object-cover"
-        />
-      ) : (
-        <div className="flex h-24 w-full items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground">
-          Tanpa gambar
-        </div>
-      )}
+      <ProductImage
+        src={product.image}
+        alt={product.name}
+        className="aspect-[4/3] w-full rounded-lg bg-muted object-cover"
+        fallbackClassName="flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground"
+      />
       <div className="flex flex-col gap-1">
-        <span className="line-clamp-2 text-sm font-medium">{product.name}</span>
-        <span className="text-sm text-muted-foreground">{rupiah.format(product.price)}</span>
+        <span className="line-clamp-2 text-base font-medium">{product.name}</span>
+        <span className="text-base text-muted-foreground">{rupiah.format(product.price)}</span>
       </div>
-      <Badge variant={product.stock > 0 ? 'secondary' : 'destructive'}>
+      <Badge className="min-h-8 px-2.5 text-sm" variant={product.stock > 0 ? 'secondary' : 'destructive'}>
         Stok {product.stock}
       </Badge>
     </button>
@@ -61,25 +57,25 @@ function CartRow({ item }: { item: CartItem }) {
   const removeItem = useCartStore((state) => state.removeItem)
 
   return (
-    <li className="flex items-center gap-2 py-2">
+    <li className="flex items-center gap-2 py-3">
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-sm font-medium">{item.name}</span>
-        <span className="text-xs text-muted-foreground">
+        <span className="truncate text-base font-medium">{item.name}</span>
+        <span className="text-base text-muted-foreground">
           {rupiah.format(item.price)} x {item.orderedItem}
         </span>
       </div>
-      <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
         <Button
-          size="icon-xs"
+          size="icon" 
           variant="outline"
           aria-label={`Kurangi ${item.name}`}
           onClick={() => setQuantity(item.id, item.orderedItem - 1)}
         >
           <Minus />
         </Button>
-        <span className="w-6 text-center text-sm tabular-nums">{item.orderedItem}</span>
+                <span className="w-8 text-center text-base font-medium tabular-nums">{item.orderedItem}</span>
         <Button
-          size="icon-xs"
+          size="icon" 
           variant="outline"
           aria-label={`Tambah ${item.name}`}
           onClick={() => setQuantity(item.id, item.orderedItem + 1)}
@@ -87,7 +83,7 @@ function CartRow({ item }: { item: CartItem }) {
           <Plus />
         </Button>
         <Button
-          size="icon-xs"
+          size="icon"
           variant="ghost"
           aria-label={`Hapus ${item.name}`}
           onClick={() => removeItem(item.id)}
@@ -109,9 +105,9 @@ export function PosPage() {
   const clear = useCartStore((state) => state.clear)
 
   return (
-    <main className="mx-auto grid min-h-screen w-full max-w-6xl gap-4 p-4 md:grid-cols-[1fr_20rem]">
+    <main className="mx-auto grid w-full max-w-6xl gap-4 p-4 lg:grid-cols-[1fr_22rem]">
       <section className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">LuarizPOS</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Kasir</h1>
 
         <div className="flex flex-wrap gap-2">
           <Button
@@ -134,9 +130,9 @@ export function PosPage() {
         </div>
 
         {products.isPending && (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
             {Array.from({ length: 8 }, (_, index) => (
-              <Skeleton key={index} className="h-44 rounded-xl" />
+              <Skeleton key={index} className="aspect-[3/4] rounded-xl" />
             ))}
           </div>
         )}
@@ -155,7 +151,7 @@ export function PosPage() {
         )}
 
         {products.isSuccess && products.data.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
             {products.data.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -163,13 +159,13 @@ export function PosPage() {
         )}
       </section>
 
-      <aside className="flex h-fit flex-col gap-3 rounded-xl border p-4 md:sticky md:top-4">
+      <aside className="flex h-fit flex-col gap-3 rounded-xl border p-4 lg:sticky lg:top-4" id="keranjang">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <ShoppingCart className="size-4" /> Keranjang
+          <h2 className="flex items-center gap-2 text-base font-semibold">
+            <ShoppingCart className="size-5" /> Keranjang
           </h2>
           {orders.length > 0 && (
-            <Button size="xs" variant="ghost" onClick={clear}>
+            <Button size="sm" variant="ghost" onClick={clear}>
               Kosongkan
             </Button>
           )}
