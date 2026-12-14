@@ -50,7 +50,7 @@ describe('PosPage', () => {
     useCatalogStore.setState({ selectedCategoryId: null })
   })
 
-  it('klik produk menambah ke keranjang dan menghitung total', () => {
+  it('clicking a product adds it to the cart and shows the total', () => {
     renderPos()
 
     fireEvent.click(screen.getByRole('button', { name: /Kopi Susu/ }))
@@ -59,7 +59,7 @@ describe('PosPage', () => {
     expect(screen.getByText('Rp 20.000', { selector: 'span.tabular-nums' })).toBeInTheDocument()
   })
 
-  it('filter kategori menyaring produk', () => {
+  it('category filter filters products', () => {
     renderPos()
 
     fireEvent.click(screen.getByRole('button', { name: 'Makanan' }))
@@ -68,12 +68,12 @@ describe('PosPage', () => {
     expect(screen.queryByRole('button', { name: /Kopi Susu/ })).not.toBeInTheDocument()
   })
 
-  it('tombol tambah di keranjang menaikkan jumlah', () => {
+  it('increase button in cart increases quantity', () => {
     renderPos()
     fireEvent.click(screen.getByRole('button', { name: /Kopi Susu/ }))
 
     const cart = screen.getByRole('list')
-    fireEvent.click(within(cart).getByRole('button', { name: 'Tambah Kopi Susu' }))
+    fireEvent.click(within(cart).getByRole('button', { name: 'Increase Kopi Susu' }))
 
     expect(useCartStore.getState().items[0].orderedItem).toBe(2)
   })
