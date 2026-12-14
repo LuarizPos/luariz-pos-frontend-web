@@ -1,0 +1,2169 @@
+{
+  "version": "2.17",
+  "children": [
+    {
+      "type": "frame",
+      "id": "pIgxH",
+      "x": 0,
+      "y": 0,
+      "name": "LuarizPOS — Brand Board",
+      "clip": true,
+      "width": 1440,
+      "fill": "$paper",
+      "layout": "vertical",
+      "gap": 48,
+      "padding": 64,
+      "children": [
+        {
+          "type": "frame",
+          "id": "QmIxL",
+          "name": "Header",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "UJF1w",
+              "name": "Title Block",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "i5vB5O",
+                  "name": "Eyebrow",
+                  "fill": "$stone",
+                  "content": "BRAND IDENTITY — 01",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.8
+                },
+                {
+                  "type": "text",
+                  "id": "aqfdy",
+                  "name": "Title",
+                  "fill": "$ink",
+                  "content": "LuarizPOS",
+                  "fontFamily": "Geist",
+                  "fontSize": 38,
+                  "fontWeight": "650",
+                  "letterSpacing": -1
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "L0tn8",
+              "name": "Edition",
+              "fill": "$stone",
+              "content": "Logo & Favicon\nDesember 2026",
+              "lineHeight": 1.6,
+              "textAlign": "right",
+              "fontFamily": "Geist",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "sFlKu",
+          "name": "Divider",
+          "fill": "$line",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "vjre0",
+          "name": "Primary Lockup",
+          "width": "fill_container",
+          "height": 540,
+          "fill": "#EFEBDD",
+          "cornerRadius": 28,
+          "stroke": "#E4DECC",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "AgVlg",
+              "name": "Hero Top",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "V1mmdD",
+                  "name": "Label",
+                  "fill": "$stone",
+                  "content": "PRIMARY LOCKUP",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.7
+                },
+                {
+                  "type": "text",
+                  "id": "G4XQ9",
+                  "name": "Index",
+                  "fill": "$stone",
+                  "content": "01 / 04",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZIq92",
+              "name": "Hero Center",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "X210io",
+                  "name": "Lockup",
+                  "gap": 28,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "I9J9yV",
+                      "name": "Mark 136",
+                      "width": 136,
+                      "height": 136,
+                      "fill": "$ink",
+                      "cornerRadius": 38,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "gLytz",
+                          "x": 30,
+                          "y": 30,
+                          "name": "L Stem",
+                          "fill": "$paper",
+                          "width": 27,
+                          "height": 76
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 5,
+                          "id": "h9XbN",
+                          "x": 30,
+                          "y": 84,
+                          "name": "L Foot",
+                          "fill": "$paper",
+                          "width": 63,
+                          "height": 22
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "uAJHz",
+                          "x": 88,
+                          "y": 30,
+                          "name": "Transaction Dot",
+                          "fill": "$lime",
+                          "width": 18,
+                          "height": 18
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WQnf6",
+                      "name": "Wordmark",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WlrAA",
+                          "name": "Luariz",
+                          "fill": "$ink",
+                          "content": "Luariz",
+                          "fontFamily": "Geist",
+                          "fontSize": 56,
+                          "fontWeight": "650",
+                          "letterSpacing": -1.5
+                        },
+                        {
+                          "type": "text",
+                          "id": "E7Al2",
+                          "name": "POS",
+                          "fill": "$ink-soft",
+                          "content": "POS",
+                          "fontFamily": "Geist",
+                          "fontSize": 56,
+                          "fontWeight": "450",
+                          "letterSpacing": -0.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "YPeQh",
+                  "name": "Tagline",
+                  "fill": "$stone",
+                  "content": "Kasir yang mengerti usaha nyata.",
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XBoRL",
+              "name": "Hero Bottom",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aO4hv",
+                  "name": "Min Size",
+                  "fill": "#8A8B7E",
+                  "content": "Minimum mark size  ·  16 px",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "NNUEE",
+                  "name": "Clear Space",
+                  "fill": "#8A8B7E",
+                  "content": "Clear space  ·  25% of mark height",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T97tQ",
+          "name": "Lockup Variations",
+          "width": "fill_container",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "jpOM3",
+              "name": "Logo on Light",
+              "width": "fill_container",
+              "height": 300,
+              "fill": "#FBF7EC",
+              "cornerRadius": 24,
+              "stroke": "$line",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": 32,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tswVb",
+                  "name": "Card Top",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ovoXi",
+                      "name": "ON LIGHT",
+                      "fill": "$stone",
+                      "content": "ON LIGHT",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "YvIPC",
+                      "name": "Index",
+                      "fill": "$stone",
+                      "content": "02 / 04",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S19RJ",
+                  "name": "Card Center",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n9b8Rg",
+                      "name": "Lockup",
+                      "gap": 17,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rmWnH",
+                          "name": "Mark 82",
+                          "width": 82,
+                          "height": 82,
+                          "fill": "$ink",
+                          "cornerRadius": 23,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "eGL8U",
+                              "x": 18,
+                              "y": 18,
+                              "name": "L Stem",
+                              "fill": "$paper",
+                              "width": 16,
+                              "height": 46
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "s8a3M",
+                              "x": 18,
+                              "y": 51,
+                              "name": "L Foot",
+                              "fill": "$paper",
+                              "width": 46,
+                              "height": 13
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "z2zlSk",
+                              "x": 53,
+                              "y": 18,
+                              "name": "Transaction Dot",
+                              "fill": "$lime",
+                              "width": 11,
+                              "height": 11
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tF9FR",
+                          "name": "Wordmark",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Rlm9g",
+                              "name": "Luariz",
+                              "fill": "$ink",
+                              "content": "Luariz",
+                              "fontFamily": "Geist",
+                              "fontSize": 34,
+                              "fontWeight": "650",
+                              "letterSpacing": -0.8999999999999999
+                            },
+                            {
+                              "type": "text",
+                              "id": "NpHzy",
+                              "name": "POS",
+                              "fill": "$ink-soft",
+                              "content": "POS",
+                              "fontFamily": "Geist",
+                              "fontSize": 34,
+                              "fontWeight": "450",
+                              "letterSpacing": -0.3
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fMyMl",
+                  "name": "Card Bottom",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "V0Rfi",
+                      "name": "Note",
+                      "fill": "$stone",
+                      "content": "Primary · ink on paper",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iRxbT",
+                      "name": "Scale",
+                      "fill": "$stone",
+                      "content": "6.0×",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hqL2j",
+              "name": "Logo on Dark",
+              "width": "fill_container",
+              "height": 300,
+              "fill": "$ink",
+              "cornerRadius": 24,
+              "stroke": "$ink",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "padding": 32,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H9Kkqu",
+                  "name": "Card Top",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HmOwq",
+                      "name": "ON DARK",
+                      "fill": "#B9BBA9",
+                      "content": "ON DARK",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "B7Zic",
+                      "name": "Index",
+                      "fill": "#B9BBA9",
+                      "content": "03 / 04",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RfsxQ",
+                  "name": "Card Center",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Rl5b1",
+                      "name": "Lockup",
+                      "gap": 17,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "i8MzXL",
+                          "name": "Mark 82",
+                          "width": 82,
+                          "height": 82,
+                          "fill": "$lime",
+                          "cornerRadius": 23,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "Cr5ug",
+                              "x": 18,
+                              "y": 18,
+                              "name": "L Stem",
+                              "fill": "$ink",
+                              "width": 16,
+                              "height": 46
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "Rtu1P",
+                              "x": 18,
+                              "y": 51,
+                              "name": "L Foot",
+                              "fill": "$ink",
+                              "width": 46,
+                              "height": 13
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "d54W2",
+                              "x": 53,
+                              "y": 18,
+                              "name": "Transaction Dot",
+                              "fill": "$paper",
+                              "width": 11,
+                              "height": 11
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CfaxE",
+                          "name": "Wordmark",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "sfCAk",
+                              "name": "Luariz",
+                              "fill": "$paper",
+                              "content": "Luariz",
+                              "fontFamily": "Geist",
+                              "fontSize": 34,
+                              "fontWeight": "650",
+                              "letterSpacing": -0.8999999999999999
+                            },
+                            {
+                              "type": "text",
+                              "id": "hzD8f",
+                              "name": "POS",
+                              "fill": "#C9CBBA",
+                              "content": "POS",
+                              "fontFamily": "Geist",
+                              "fontSize": 34,
+                              "fontWeight": "450",
+                              "letterSpacing": -0.3
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m1dpv",
+                  "name": "Card Bottom",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fhgUR",
+                      "name": "Note",
+                      "fill": "#B9BBA9",
+                      "content": "Inverse · lime accent",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ibTNk",
+                      "name": "Scale",
+                      "fill": "#B9BBA9",
+                      "content": "6.0×",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "NVTcq",
+          "name": "Favicon System",
+          "width": "fill_container",
+          "height": 430,
+          "fill": "$ink",
+          "cornerRadius": 28,
+          "layout": "vertical",
+          "gap": 32,
+          "padding": 40,
+          "children": [
+            {
+              "type": "frame",
+              "id": "EjLLk",
+              "name": "Favicon Top",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "c3o2L",
+                  "name": "FAVICON SYSTEM",
+                  "fill": "$lime",
+                  "content": "FAVICON SYSTEM",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.6
+                },
+                {
+                  "type": "text",
+                  "id": "VuGCd",
+                  "name": "Favicon Note",
+                  "fill": "#B9BBA9",
+                  "content": "One mark. Six sizes. Legible at 16 px.",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ywWnX",
+              "name": "Favicon Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bkOJN",
+                  "name": "App Icon",
+                  "width": 220,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g3hLd9",
+                      "name": "Mark 160",
+                      "width": 160,
+                      "height": 160,
+                      "fill": "$lime",
+                      "cornerRadius": 45,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 8,
+                          "id": "L9tlq",
+                          "x": 35,
+                          "y": 35,
+                          "name": "L Stem",
+                          "fill": "$ink",
+                          "width": 32,
+                          "height": 90
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "hNGbF",
+                          "x": 35,
+                          "y": 99,
+                          "name": "L Foot",
+                          "fill": "$ink",
+                          "width": 90,
+                          "height": 26
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 7,
+                          "id": "duEX4",
+                          "x": 104,
+                          "y": 35,
+                          "name": "Transaction Dot",
+                          "fill": "$paper",
+                          "width": 21,
+                          "height": 21
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "dne9h",
+                      "name": "App Icon Label",
+                      "fill": "$paper",
+                      "content": "App icon · 512 px master",
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 0.6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VE8gF",
+                  "name": "Actual Sizes",
+                  "width": "fill_container",
+                  "height": 250,
+                  "fill": "#FBF7EC",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "padding": 24,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "S9XEA",
+                      "name": "Sizes Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dwNSI",
+                          "name": "ACTUAL SIZE",
+                          "fill": "$stone",
+                          "content": "ACTUAL SIZE",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "600",
+                          "letterSpacing": 1.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "X5rFq",
+                          "name": "Sizes Note",
+                          "fill": "$stone",
+                          "content": "Browser favicon",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pgDeD",
+                      "name": "Sizes Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JbDPj",
+                          "name": "Favicon 16",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "O9pBU",
+                              "name": "Mark 16",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$ink",
+                              "cornerRadius": 4,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "BhRQO",
+                                  "x": 4,
+                                  "y": 4,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 3,
+                                  "height": 8
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "X4sCl",
+                                  "x": 4,
+                                  "y": 9,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 9,
+                                  "height": 3
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "l7MzWR",
+                                  "x": 10,
+                                  "y": 4,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 2,
+                                  "height": 2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "FiUD0",
+                              "name": "16 px",
+                              "fill": "$stone",
+                              "content": "16 px",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "TlWPL",
+                          "name": "Favicon 24",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Vg8Ba",
+                              "name": "Mark 24",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$ink",
+                              "cornerRadius": 7,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "MqH5A",
+                                  "x": 5,
+                                  "y": 5,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 5,
+                                  "height": 14
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "cZnzj",
+                                  "x": 5,
+                                  "y": 15,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 13,
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "aqJ0v",
+                                  "x": 16,
+                                  "y": 5,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 3,
+                                  "height": 3
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "LmAJk",
+                              "name": "24 px",
+                              "fill": "$stone",
+                              "content": "24 px",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "my82i",
+                          "name": "Favicon 32",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "NcSqS",
+                              "name": "Mark 32",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "$ink",
+                              "cornerRadius": 9,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "zZYYW",
+                                  "x": 7,
+                                  "y": 7,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 6,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "wWzEY",
+                                  "x": 7,
+                                  "y": 20,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 18,
+                                  "height": 5
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "iNQCc",
+                                  "x": 21,
+                                  "y": 7,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 4,
+                                  "height": 4
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "phbcH",
+                              "name": "32 px",
+                              "fill": "$stone",
+                              "content": "32 px",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Rbp9y",
+                          "name": "Favicon 48",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qcnVM",
+                              "name": "Mark 48",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "$ink",
+                              "cornerRadius": 13,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 2,
+                                  "id": "pkjWQ",
+                                  "x": 11,
+                                  "y": 11,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 10,
+                                  "height": 26
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 2,
+                                  "id": "w0eJC7",
+                                  "x": 11,
+                                  "y": 29,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 27,
+                                  "height": 8
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 2,
+                                  "id": "CaaNU",
+                                  "x": 31,
+                                  "y": 11,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 6,
+                                  "height": 6
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "n65HIA",
+                              "name": "48 px",
+                              "fill": "$stone",
+                              "content": "48 px",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FxWNg",
+                          "name": "Favicon 64",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "eXxPE",
+                              "name": "Mark 64",
+                              "width": 64,
+                              "height": 64,
+                              "fill": "$ink",
+                              "cornerRadius": 18,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 3,
+                                  "id": "OiJxX",
+                                  "x": 14,
+                                  "y": 14,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 13,
+                                  "height": 36
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 2,
+                                  "id": "m8vvE",
+                                  "x": 14,
+                                  "y": 40,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 36,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 3,
+                                  "id": "e6Fpp",
+                                  "x": 42,
+                                  "y": 14,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 8,
+                                  "height": 8
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "qeQGu",
+                              "name": "64 px",
+                              "fill": "$stone",
+                              "content": "64 px",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "GVKOc",
+                      "name": "Sizes Foot",
+                      "fill": "#8A8B7E",
+                      "content": "The mark keeps its silhouette down to 16 × 16.",
+                      "fontFamily": "Geist",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m5lcmn",
+                  "name": "Browser Tab",
+                  "clip": true,
+                  "width": 380,
+                  "height": 170,
+                  "fill": "#EDE9DD",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "F8Cf5",
+                      "name": "Chrome",
+                      "width": "fill_container",
+                      "height": 34,
+                      "fill": "#E2DDCF",
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "A8LiOk",
+                          "name": "Window Dot",
+                          "fill": "#C9C4B4",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "cVzJc",
+                          "name": "Window Dot",
+                          "fill": "#C9C4B4",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "c7a9cp",
+                          "name": "Window Dot",
+                          "fill": "#C9C4B4",
+                          "width": 7,
+                          "height": 7
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YWwKR",
+                          "name": "Active Tab",
+                          "width": 220,
+                          "height": 28,
+                          "fill": "#FBF8F0",
+                          "cornerRadius": [
+                            8,
+                            8,
+                            0,
+                            0
+                          ],
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LhXei",
+                              "name": "Mark 16",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$ink",
+                              "cornerRadius": 4,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "ZFn6H",
+                                  "x": 4,
+                                  "y": 4,
+                                  "name": "L Stem",
+                                  "fill": "$paper",
+                                  "width": 3,
+                                  "height": 8
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "f1oOw",
+                                  "x": 4,
+                                  "y": 9,
+                                  "name": "L Foot",
+                                  "fill": "$paper",
+                                  "width": 9,
+                                  "height": 3
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": 1,
+                                  "id": "nfP3g",
+                                  "x": 10,
+                                  "y": 4,
+                                  "name": "Transaction Dot",
+                                  "fill": "$lime",
+                                  "width": 2,
+                                  "height": 2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "a2Jcq",
+                              "name": "Tab Title",
+                              "fill": "$ink",
+                              "content": "LuarizPOS — Kasir",
+                              "fontFamily": "Geist",
+                              "fontSize": 10,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YthFs",
+                              "name": "Tab Close",
+                              "fill": "#8A8B7E",
+                              "content": "×",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wFBR2",
+                      "name": "URL Row",
+                      "width": "fill_container",
+                      "height": 30,
+                      "fill": "#FBF8F0",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FvoxT",
+                          "name": "URL Bar",
+                          "width": "fill_container",
+                          "height": 20,
+                          "fill": "#F0ECE1",
+                          "cornerRadius": 5,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W0Q6L",
+                              "name": "URL",
+                              "fill": "$stone",
+                              "content": "luarizpos.app",
+                              "fontFamily": "Geist",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zyNm2",
+                      "name": "Page",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#FBF8F0",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UKphW",
+                          "name": "Page Eyebrow",
+                          "fill": "#8A8B7E",
+                          "content": "KASIR",
+                          "fontFamily": "Geist",
+                          "fontSize": 8,
+                          "fontWeight": "600",
+                          "letterSpacing": 1.4
+                        },
+                        {
+                          "type": "text",
+                          "id": "gftQA",
+                          "name": "Page Title",
+                          "fill": "$ink",
+                          "content": "Transaksi hari ini",
+                          "fontFamily": "Geist",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vMa2F",
+          "name": "Palette & Type",
+          "width": "fill_container",
+          "gap": 48,
+          "children": [
+            {
+              "type": "frame",
+              "id": "EijCL",
+              "name": "Palette",
+              "width": 620,
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Oq1oP",
+                  "name": "PALETTE",
+                  "fill": "$stone",
+                  "content": "PALETTE",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.6
+                },
+                {
+                  "type": "frame",
+                  "id": "kz6K8",
+                  "name": "Swatches",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EHZEg",
+                      "name": "Ink",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 16,
+                          "id": "k9Q3u",
+                          "name": "Chip",
+                          "fill": "#171910",
+                          "width": 72,
+                          "height": 72,
+                          "stroke": "#171910",
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "DCeyo",
+                          "name": "Ink",
+                          "fill": "$ink",
+                          "content": "Ink",
+                          "fontFamily": "Geist",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wrmGe",
+                          "name": "#171910",
+                          "fill": "$stone",
+                          "content": "#171910",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "e2qzR2",
+                      "name": "Lime",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 16,
+                          "id": "i9YLd",
+                          "name": "Chip",
+                          "fill": "#C9F24D",
+                          "width": 72,
+                          "height": 72,
+                          "stroke": "#C9F24D",
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "VZ3Wu",
+                          "name": "Lime",
+                          "fill": "$ink",
+                          "content": "Lime",
+                          "fontFamily": "Geist",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "W1kxSg",
+                          "name": "#C9F24D",
+                          "fill": "$stone",
+                          "content": "#C9F24D",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z1uPz",
+                      "name": "Paper",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 16,
+                          "id": "mwDRN",
+                          "name": "Chip",
+                          "fill": "#F7F3E8",
+                          "width": 72,
+                          "height": 72,
+                          "stroke": "$line",
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "w3LwP",
+                          "name": "Paper",
+                          "fill": "$ink",
+                          "content": "Paper",
+                          "fontFamily": "Geist",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "KlnlT",
+                          "name": "#F7F3E8",
+                          "fill": "$stone",
+                          "content": "#F7F3E8",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v0TvWX",
+                      "name": "Stone",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 16,
+                          "id": "z0G8ul",
+                          "name": "Chip",
+                          "fill": "#727366",
+                          "width": 72,
+                          "height": 72,
+                          "stroke": "#727366",
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "OI5b6",
+                          "name": "Stone",
+                          "fill": "$ink",
+                          "content": "Stone",
+                          "fontFamily": "Geist",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "g98KT",
+                          "name": "#727366",
+                          "fill": "$stone",
+                          "content": "#727366",
+                          "fontFamily": "Geist",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l99k2f",
+              "name": "Typography",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VuQc2",
+                  "name": "TYPOGRAPHY",
+                  "fill": "$stone",
+                  "content": "TYPOGRAPHY",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.6
+                },
+                {
+                  "type": "text",
+                  "id": "T9nIE",
+                  "name": "Type Name",
+                  "fill": "$ink",
+                  "content": "Geist",
+                  "fontFamily": "Geist",
+                  "fontSize": 34,
+                  "fontWeight": "650",
+                  "letterSpacing": -0.8
+                },
+                {
+                  "type": "text",
+                  "id": "CM4Ap",
+                  "name": "Type Sample",
+                  "fill": "$ink-soft",
+                  "content": "Aa Bb Cc 0123",
+                  "fontFamily": "Geist",
+                  "fontSize": 22,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "B5Vn5",
+                  "name": "Type Meta",
+                  "fill": "$stone",
+                  "content": "Variable 100–900  ·  Indonesian-first  ·  Numbers tabular",
+                  "fontFamily": "Geist",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CoS4h",
+          "name": "Footer",
+          "width": "fill_container",
+          "padding": [
+            16,
+            0,
+            0,
+            0
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "text",
+              "id": "i8hcb5",
+              "name": "Footer Left",
+              "fill": "$stone",
+              "content": "LuarizPOS  ·  Brand Guidelines 2026",
+              "fontFamily": "Geist",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "NpnWd",
+              "name": "Footer Right",
+              "fill": "$stone",
+              "content": "Kasir yang mengerti usaha nyata.",
+              "fontFamily": "Geist",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "themes": {
+    "Mode": [
+      "Light",
+      "Dark"
+    ]
+  },
+  "variables": {
+    "--sidebar": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E7E8E5"
+        },
+        {
+          "value": "#18181b",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#18181b"
+        },
+        {
+          "value": "#18181b",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-primary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#fafafa"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-border": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#ffffff1a",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2a2a30",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#18181b"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-ring": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#71717a"
+        },
+        {
+          "value": "#71717a",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--background": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--card": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF"
+        },
+        {
+          "value": "#1A1A1A",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--card-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--popover": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF"
+        },
+        {
+          "value": "#1A1A1A",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--popover-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FF8400"
+        },
+        {
+          "value": "#FF8400",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--primary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--secondary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E7E8E5"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--secondary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--muted": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--muted-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#B8B9B6",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#F2F3F0",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--destructive": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#D93C15"
+        },
+        {
+          "value": "#FF5C33",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--border": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--input": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--ring": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#666666",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "--black": {
+      "type": "color",
+      "value": "#000000"
+    },
+    "--font-primary": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    },
+    "--font-secondary": {
+      "type": "string",
+      "value": "Geist"
+    },
+    "--radius-none": {
+      "type": "number",
+      "value": 0
+    },
+    "--radius-pill": {
+      "type": "number",
+      "value": 999
+    },
+    "--color-success": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#DFE6E1"
+        },
+        {
+          "value": "#222924",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-success-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#004D1A"
+        },
+        {
+          "value": "#B6FFCE",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-warning": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E9E3D8"
+        },
+        {
+          "value": "#291C0F",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-warning-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#804200"
+        },
+        {
+          "value": "#FF8400",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-error": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E5DCDA"
+        },
+        {
+          "value": "#24100B",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-error-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#8C1C00"
+        },
+        {
+          "value": "#FF5C33",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-info": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#DFDFE6"
+        },
+        {
+          "value": "#222229",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-info-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#000066"
+        },
+        {
+          "value": "#B2B2FF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--radius-m": {
+      "type": "number",
+      "value": 16
+    },
+    "ink": {
+      "type": "color",
+      "value": "#171910"
+    },
+    "paper": {
+      "type": "color",
+      "value": "#F7F3E8"
+    },
+    "lime": {
+      "type": "color",
+      "value": "#C9F24D"
+    },
+    "stone": {
+      "type": "color",
+      "value": "#727366"
+    },
+    "line": {
+      "type": "color",
+      "value": "#DDD8C9"
+    },
+    "ink-soft": {
+      "type": "color",
+      "value": "#5E6052"
+    }
+  },
+  "fileToken": "d9c7c724-908e-447e-bfda-80d32df16c78"
+}
