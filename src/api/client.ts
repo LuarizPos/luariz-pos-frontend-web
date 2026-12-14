@@ -10,12 +10,7 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_BASEURL_SERVER,
 })
 
-const authorization = import.meta.env.VITE_AUTHORIZATION
-if (authorization) {
-  api.defaults.headers.Authorization = authorization
-}
-
-// Token diambil dari session per-request (framework lama membacanya sekali saat load).
+// T-03: no static public Authorization secret. Session token is sent per request.
 api.interceptors.request.use((config) => {
   const session = getSession()
   if (session?.token) {
@@ -58,7 +53,7 @@ export class ApiError extends Error {
 export function unwrap<T>(envelope: ApiEnvelope<T>): T {
   const message = envelope.API_LuarizPos.Message
   if (message.Code !== 200) {
-    throw new ApiError(message.ShortText || 'Terjadi kesalahan pada server', message.Code)
+    throw new ApiError(message.ShortText || 'Something went wrong on the server.', message.Code)
   }
   return envelope.API_LuarizPos.Response
 }
@@ -74,7 +69,7 @@ export function errorMessage(error: unknown, fallback: string): string {
     const ax = error as AxiosError<ApiEnvelope<unknown>>
     const shortText = ax.response?.data?.API_LuarizPos?.Message?.ShortText
     if (shortText) return shortText
-    if (!ax.response) return 'Tidak dapat terhubung ke server. Periksa koneksi Anda.'
+    if (!ax.response) return 'Could not connect to the server. Check your connection and try again.'
   }
   if (error instanceof ApiError) return error.message
   return fallback

@@ -20,19 +20,24 @@ export interface RegisterInput {
 
 /** Login: kembalikan pesan apa adanya; session dibuat hanya bila Code === 200. */
 export async function login(input: LoginInput): Promise<AuthResult & { session?: Session }> {
-  const { data } = await api.post<ApiEnvelope<{ role_id: number; token: string }>>(
+  const { data } = await api.post<ApiEnvelope<any>>(
     '/v1/login_user',
     { Login: { email: input.email, password: input.password } },
   )
   const message = getMessage(data)
   if (message.Code === 200) {
+    const r = (data.API_LuarizPos.Response || {}) as any
     return {
       code: message.Code,
       shortText: message.ShortText,
       session: {
-        role_id: data.API_LuarizPos.Response.role_id,
-        token: data.API_LuarizPos.Response.token,
+        role_id: r.role_id,
+        token: r.token,
         email: input.email,
+        name: r.name,
+        id_company: r.company?.id,
+        id_user_company: r.id ?? r.id_user ?? undefined,
+        company: r.company,
       },
     }
   }

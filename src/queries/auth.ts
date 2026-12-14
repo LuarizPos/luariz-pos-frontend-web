@@ -5,20 +5,13 @@ import { useAuthStore } from '@/stores/auth'
 import type { AuthResult, Session } from '@/types'
 
 /**
- * Login: menyimpan session (store + sessionStorage) hanya bila Code === 200.
- * Komponen membaca `data` untuk menampilkan pesan dan `isSuccess` untuk navigasi.
+ * Login: mengembalikan hasil auth. Penyimpanan session dilakukan di komponen
+ * (agar bisa menghormati pilihan "Remember me").
  */
 export function useLogin() {
-  const setSession = useAuthStore((state) => state.setSession)
-
   return useMutation({
     mutationFn: (input: LoginInput) =>
       login(input) as Promise<AuthResult & { session?: Session }>,
-    onSuccess: (result) => {
-      if (result.code === 200 && result.session) {
-        setSession(result.session)
-      }
-    },
   })
 }
 

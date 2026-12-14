@@ -11,7 +11,7 @@ export interface ApiEnvelope<T> {
   }
 }
 
-/** Produk seperti yang dikembalikan endpoint get_product */
+/** Product shape returned by get_product endpoint */
 export interface Product {
   id: number
   id_category: number
@@ -51,6 +51,10 @@ export interface Session {
   role_id: number
   token: string
   email: string
+  name?: string
+  id_company?: number
+  id_user_company?: number
+  company?: { id?: number; name?: string }
 }
 
 /** Item keranjang = produk + jumlah pesanan */
@@ -62,4 +66,15 @@ export interface CartItem extends Product {
 export interface AuthResult {
   code: number
   shortText: string
+}
+
+export interface TransactionRecord {
+  id: number
+  id_company: number
+  id_user_company: number
+  id_user_buyer: number | null
+  buyer_name: string
+  date_time: string
+  amount_of_charge: number
+  payment_method?: string | null
 }

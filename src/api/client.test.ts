@@ -34,10 +34,10 @@ describe('unwrap', () => {
   })
 
   it('throws ApiError carrying the backend message and code', () => {
-    const call = () => unwrap(envelope(400, null, 'Produk tidak ditemukan'))
+    const call = () => unwrap(envelope(400, null, 'Product not found'))
 
     expect(call).toThrow(ApiError)
-    expect(call).toThrow('Produk tidak ditemukan')
+    expect(call).toThrow('Product not found')
     try {
       call()
     } catch (error) {
@@ -50,25 +50,25 @@ describe('errorMessage', () => {
   it('uses the backend message when the server replies with an error', () => {
     const axiosError = Object.assign(new Error('Request failed'), {
       isAxiosError: true,
-      response: { data: envelope(400, null, 'Stok tidak cukup') },
+      response: { data: envelope(400, null, 'Insufficient stock') },
     })
 
-    expect(errorMessage(axiosError, 'Gagal')).toBe('Stok tidak cukup')
+    expect(errorMessage(axiosError, 'Failed')).toBe('Insufficient stock')
   })
 
   it('explains a network failure', () => {
     const networkError = Object.assign(new Error('Network Error'), { isAxiosError: true })
 
-    expect(errorMessage(networkError, 'Gagal')).toBe(
-      'Tidak dapat terhubung ke server. Periksa koneksi Anda.',
+    expect(errorMessage(networkError, 'Failed')).toBe(
+      'Could not connect to the server. Check your connection and try again.',
     )
   })
 
   it('passes through an ApiError message', () => {
-    expect(errorMessage(new ApiError('Kategori dipakai', 409), 'Gagal')).toBe('Kategori dipakai')
+    expect(errorMessage(new ApiError('Category is in use', 409), 'Failed')).toBe('Category is in use')
   })
 
   it('falls back for unknown errors', () => {
-    expect(errorMessage(new Error('boom'), 'Gagal menyimpan')).toBe('Gagal menyimpan')
+    expect(errorMessage(new Error('boom'), 'Could not save')).toBe('Could not save')
   })
 })

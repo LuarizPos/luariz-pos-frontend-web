@@ -8,16 +8,16 @@ import type { Session } from '@/types'
 
 interface AuthState {
   session: Session | null
-  setSession: (session: Session) => void
+  setSession: (session: Session, remember?: boolean) => void
   clearSession: () => void
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  // Hydrate dari sessionStorage saat aplikasi dimuat
+  // Hydrate dari sessionStorage/localStorage (remember me) saat aplikasi dimuat
   session: getSession(),
 
-  setSession: (session) => {
-    persistSession(session)
+  setSession: (session, remember = false) => {
+    persistSession(session, remember)
     set({ session })
   },
 

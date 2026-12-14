@@ -18,8 +18,8 @@ function decode(value: string): string {
   return new TextDecoder().decode(bytes)
 }
 
-export function getSession(): Session | null {
-  const stored = sessionStorage.getItem(SESSION_KEY)
+function readFrom(storage: Storage): Session | null {
+  const stored = storage.getItem(SESSION_KEY)
   if (!stored) return null
   try {
     return JSON.parse(decode(stored)) as Session
@@ -28,10 +28,21 @@ export function getSession(): Session | null {
   }
 }
 
-export function setSession(session: Session): void {
-  sessionStorage.setItem(SESSION_KEY, encode(JSON.stringify(session)))
+export function getSession(): Session | null {
+  // Prefer current-tab session; fall back to remembered session.
+  return readFrom(sessionStorage) ?? readFrom(localStorage)
+}
+
+export function setSession(session: Session, remember = false): void {
+  const value = encode(JSON.stringify(session))
+  // Clear both to avoid stale mixed state, then persist to chosen storage.
+  sessionStorage.removeItem(SESSION_KEY)
+  localStorage.removeItem(SESSION_KEY)
+  const storage = remember ? localStorage : sessionStorage
+  storage.setItem(SESSION_KEY, value)
 }
 
 export function clearSession(): void {
   sessionStorage.removeItem(SESSION_KEY)
+  localStorage.removeItem(SESSION_KEY)
 }
