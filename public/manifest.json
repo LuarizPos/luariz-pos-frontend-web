@@ -1,8 +1,8 @@
 {
   "short_name": "LuarizPOS",
-  "name": "LuarizPOS — Kasir UMKM",
-  "description": "POS tunai untuk UMKM Indonesia. Kasir yang mengerti usaha nyata.",
-  "lang": "id",
+  "name": "LuarizPOS — Point of Sale",
+  "description": "A simple point of sale for growing stores.",
+  "lang": "en",
   "icons": [
     {
       "src": "favicon.ico",
