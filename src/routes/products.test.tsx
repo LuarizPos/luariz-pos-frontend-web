@@ -55,22 +55,22 @@ describe('ProductsPage', () => {
     )
   })
 
-  it('menampilkan daftar produk', () => {
+  it('shows the product list', () => {
     renderProducts()
 
-    expect(screen.getByText('Manajemen Produk')).toBeInTheDocument()
+    expect(screen.getByText('Product management')).toBeInTheDocument()
     expect(screen.getByText('Kopi Susu')).toBeInTheDocument()
     expect(screen.getByText('Minuman')).toBeInTheDocument()
   })
 
-  it('tambah produk tanpa gambar mengirim gambar kosong', async () => {
+  it('adds a product without an image and sends an empty image payload', async () => {
     renderProducts()
 
-    fireEvent.click(screen.getByRole('button', { name: /Tambah Produk/ }))
-    fireEvent.change(screen.getByLabelText('Nama Produk'), { target: { value: 'Es Teh' } })
-    fireEvent.change(screen.getByLabelText('Kategori'), { target: { value: '1' } })
-    fireEvent.change(screen.getByLabelText('Harga (Rp)'), { target: { value: '5000' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Simpan' }))
+    fireEvent.click(screen.getByRole('button', { name: /Add product/ }))
+    fireEvent.change(screen.getByLabelText('Product name'), { target: { value: 'Es Teh' } })
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: '1' } })
+    fireEvent.change(screen.getByLabelText('Price (IDR)'), { target: { value: '5000' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
     await waitFor(() => expect(insertMutate).toHaveBeenCalledTimes(1))
     const input = insertMutate.mock.calls[0][0]
@@ -82,11 +82,11 @@ describe('ProductsPage', () => {
     })
   })
 
-  it('hapus produk memakai id produk', async () => {
+  it('deletes a product using its id', async () => {
     renderProducts()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hapus Kopi Susu' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Hapus Produk' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Kopi Susu' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete product' }))
 
     await waitFor(() => expect(deleteMutate).toHaveBeenCalledWith(1, expect.anything()))
   })

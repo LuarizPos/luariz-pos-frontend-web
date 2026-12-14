@@ -33,7 +33,7 @@ describe('LoginPage', () => {
 
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@b.c' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'rahasia' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Masuk' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
     await waitFor(() =>
       expect(login).toHaveBeenCalledWith({ email: 'a@b.c', password: 'rahasia' }),
@@ -46,7 +46,7 @@ describe('LoginPage', () => {
 
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@b.c' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'salah' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Masuk' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Email atau password salah')
   })

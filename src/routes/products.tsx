@@ -25,12 +25,7 @@ import { useCategories } from '@/queries/categories'
 import { useDeleteProduct, useInsertProduct, useProducts, useUpdateProduct } from '@/queries/products'
 import { hasUsableImage, ProductImage } from '@/components/product-image'
 import type { Product, ProductImageInput } from '@/types'
-
-const rupiah = new Intl.NumberFormat('id-ID', {
-  style: 'currency',
-  currency: 'IDR',
-  maximumFractionDigits: 0,
-})
+import { useI18n } from '@/i18n'
 
 const EMPTY_IMAGE: ProductImageInput = { fullEncoded: '', image_blob: '', type: '', name: '' }
 
@@ -38,7 +33,7 @@ const EMPTY_IMAGE: ProductImageInput = { fullEncoded: '', image_blob: '', type: 
 function imageFromFile(file: File): Promise<ProductImageInput> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'))
+    reader.onerror = () => reject(new Error('Could not read the image file.'))
     reader.onload = () => {
       const fullEncoded = String(reader.result ?? '')
       const parts = file.name.split('.')
@@ -48,7 +43,7 @@ function imageFromFile(file: File): Promise<ProductImageInput> {
           .replace(/\.[^.]+$/, '')
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-+|-+$/g, '') || 'gambar'
+          .replace(/^-+|-+$/g, '') || 'image'
       resolve({
         fullEncoded,
         image_blob: fullEncoded.split(',')[1] ?? '',
@@ -78,6 +73,7 @@ const EMPTY_FORM: FormValues = {
 }
 
 export function ProductsPage() {
+  const { t, formatMoney } = useI18n()
   const products = useProducts()
   const categories = useCategories()
   const insertProduct = useInsertProduct()
@@ -128,7 +124,7 @@ export function ProductsPage() {
       setImage(await imageFromFile(file))
       setFormError(null)
     } catch {
-      setFormError('Gagal membaca file gambar.')
+      setFormError('Could not read the image file.')
     }
   }
 
@@ -145,7 +141,7 @@ export function ProductsPage() {
     const options = {
       onSuccess: () => setFormOpen(false),
       onError: (error: unknown) =>
-        setFormError(errorMessage(error, 'Gagal menyimpan produk. Periksa isian lalu coba lagi.')),
+        setFormError(errorMessage(error, 'Could not save the product. Check the details and try again.')),
     }
     if (editing) {
       updateProduct.mutate({ id: editing.id, input }, options)
@@ -159,7 +155,7 @@ export function ProductsPage() {
     deleteProduct.mutate(deleteTarget.id, {
       onSuccess: () => setDeleteTarget(null),
       onError: (error: unknown) =>
-        setDeleteError(errorMessage(error, 'Gagal menghapus produk.')),
+        setDeleteError(errorMessage(error, 'Could not delete the product.')),
     })
   }
 
@@ -170,27 +166,27 @@ export function ProductsPage() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Manajemen Produk</h1>
-          <p className="text-base text-muted-foreground">Tambah, ubah, dan hapus produk kasir.</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Product management</h1>
+          <p className="text-base text-muted-foreground">Add, edit, and remove register products.</p>
         </div>
         <Button type="button" onClick={openCreate}>
-          <Plus /> Tambah Produk
+          <Plus /> Add product
         </Button>
       </div>
 
-      {products.isPending && <p className="text-sm text-muted-foreground">Memuat produk…</p>}
+      {products.isPending && <p className="text-sm text-muted-foreground">Loading products…</p>}
 
       {products.isError && (
         <Card className="flex flex-col items-start gap-2 p-4">
-          <p className="text-sm">{errorMessage(products.error, 'Gagal memuat produk.')}</p>
+          <p className="text-sm">{errorMessage(products.error, 'Could not load products.')}</p>
           <Button variant="outline" onClick={() => products.refetch()}>
-            Coba lagi
+            Try again
           </Button>
         </Card>
       )}
 
       {products.isSuccess && products.data.length === 0 && (
-        <p className="text-sm text-muted-foreground">Belum ada produk. Klik Tambah Produk untuk membuat.</p>
+        <p className="text-sm text-muted-foreground">No products yet. Select Add product to create one.</p>
       )}
 
       {products.isSuccess && products.data.length > 0 && (
@@ -198,12 +194,12 @@ export function ProductsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Gambar</TableHead>
-                <TableHead>Nama</TableHead>
-                <TableHead>Kategori</TableHead>
-                <TableHead>Stok</TableHead>
-                <TableHead>Harga</TableHead>
-                <TableHead className="text-right">Aksi</TableHead>
+                <TableHead>Image</TableHead>
+                <TableHead>Name</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Stock</TableHead>
+                <TableHead>Price</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -225,27 +221,27 @@ export function ProductsPage() {
                   </TableCell>
                   <TableCell>{categoryName(product.id_category)}</TableCell>
                   <TableCell className="tabular-nums">{product.stock}</TableCell>
-                  <TableCell className="tabular-nums">{rupiah.format(product.price)}</TableCell>
+                  <TableCell className="tabular-nums">{formatMoney(product.price)}</TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-2">
                       <Button
                         type="button"
                         variant="outline"
-                        aria-label={`Ubah ${product.name}`}
+                        aria-label={`Edit ${product.name}`}
                         onClick={() => openEdit(product)}
                       >
-                        <Pencil /> Ubah
+                        <Pencil /> Edit
                       </Button>
                       <Button
                         type="button"
                         variant="destructive"
-                        aria-label={`Hapus ${product.name}`}
+                        aria-label={`Delete ${product.name}`}
                         onClick={() => {
                           setDeleteTarget(product)
                           setDeleteError(null)
                         }}
                       >
-                        <Trash2 /> Hapus
+                        <Trash2 /> Delete
                       </Button>
                     </div>
                   </TableCell>
@@ -266,16 +262,16 @@ export function ProductsPage() {
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <DialogHeader>
-              <DialogTitle>{editing ? 'Ubah Produk' : 'Tambah Produk'}</DialogTitle>
+              <DialogTitle>{editing ? 'Edit product' : 'Add product'}</DialogTitle>
               <DialogDescription>
                 {editing
-                  ? 'Gambar lama tetap dipakai bila kamu tidak memilih gambar baru.'
-                  : 'Gambar boleh kosong. Kamu bisa menambahnya nanti lewat Ubah.'}
+                  ? 'The current image will be kept if you do not choose a new one.'
+                  : 'Image is optional. You can add one later by editing the product.'}
               </DialogDescription>
             </DialogHeader>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="nama-produk">Nama Produk</Label>
+              <Label htmlFor="nama-produk">Product name</Label>
               <Input
                 id="nama-produk"
                 required
@@ -285,7 +281,7 @@ export function ProductsPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="kategori">Kategori</Label>
+              <Label htmlFor="kategori">Category</Label>
               <select
                 id="kategori"
                 className={selectClass}
@@ -294,7 +290,7 @@ export function ProductsPage() {
                 onChange={(event) => setValues({ ...values, id_category: event.target.value })}
               >
                 <option value="" disabled>
-                  Pilih kategori
+                  Select a category
                 </option>
                 {categories.data?.map((category) => (
                   <option key={category.id_category} value={category.id_category}>
@@ -305,7 +301,7 @@ export function ProductsPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="deskripsi">Deskripsi</Label>
+              <Label htmlFor="deskripsi">Description</Label>
               <textarea
                 id="deskripsi"
                 rows={3}
@@ -317,7 +313,7 @@ export function ProductsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-2">
-                <Label htmlFor="stok">Stok</Label>
+                <Label htmlFor="stok">Stock</Label>
                 <Input
                   id="stok"
                   type="number"
@@ -328,7 +324,7 @@ export function ProductsPage() {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <Label htmlFor="harga">Harga (Rp)</Label>
+                <Label htmlFor="harga">Price (IDR)</Label>
                 <Input
                   id="harga"
                   type="number"
@@ -341,19 +337,19 @@ export function ProductsPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="gambar">Gambar (boleh kosong)</Label>
+              <Label htmlFor="gambar">Image (optional)</Label>
               <Input id="gambar" type="file" accept="image/*" onChange={handleImageChange} />
               {image.fullEncoded ? (
                 <img
                   src={image.fullEncoded}
-                  alt="Pratinjau gambar produk"
+                  alt={t('products.imagePreview')}
                   className="h-24 w-24 rounded-lg object-cover"
                 />
               ) : editing && hasUsableImage(editing.image) ? (
                 <ProductImage
                   key={editing.id}
                   src={editing.image}
-                  alt="Pratinjau gambar produk"
+                  alt={t('products.imagePreview')}
                   className="h-24 w-24 rounded-lg object-cover"
                   fallbackClassName="flex h-24 w-24 items-center justify-center rounded-lg bg-muted px-1 text-center text-xs text-muted-foreground"
                 />
@@ -369,10 +365,10 @@ export function ProductsPage() {
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setFormOpen(false)}>
-                Batal
+                Cancel
               </Button>
               <Button type="submit" disabled={saving}>
-                {saving ? 'Menyimpan…' : 'Simpan'}
+                {saving ? 'Saving…' : 'Save'}
               </Button>
             </DialogFooter>
           </form>
@@ -390,9 +386,9 @@ export function ProductsPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Hapus Produk</DialogTitle>
+            <DialogTitle>Delete product</DialogTitle>
             <DialogDescription>
-              Produk “{deleteTarget?.name}” akan dihapus dari kasir. Tindakan ini tidak bisa dibatalkan.
+              “${deleteTarget?.name}” will be removed from the register. This cannot be undone.
             </DialogDescription>
           </DialogHeader>
           {deleteError && (
@@ -402,10 +398,10 @@ export function ProductsPage() {
           )}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setDeleteTarget(null)}>
-              Batal
+              Cancel
             </Button>
             <Button type="button" variant="destructive" disabled={deleting} onClick={handleDelete}>
-              {deleting ? 'Menghapus…' : 'Hapus Produk'}
+              {deleting ? 'Deleting…' : 'Delete product'}
             </Button>
           </DialogFooter>
         </DialogContent>
