@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { ProductImage } from './product-image'
 
 function placeholder() {
-  const node = screen.getByRole('img', { name: 'Es Teh — tanpa gambar' })
+  const node = screen.getByRole('img', { name: 'Es Teh — no image' })
   expect(node.querySelector('svg')).toBeInTheDocument()
   return node
 }
 
 describe('ProductImage', () => {
-  it('menampilkan cadangan saat gambar gagal dimuat', () => {
+  it('shows fallback when image fails to load', () => {
     render(
       <ProductImage
         src="http://127.0.0.1:5000/assets/images/es-teh.jpg"
@@ -24,7 +24,7 @@ describe('ProductImage', () => {
     expect(placeholder()).toBeInTheDocument()
   })
 
-  it('menampilkan cadangan langsung untuk URL tanpa nama file', () => {
+  it('shows fallback immediately for URLs without a filename', () => {
     render(
       <ProductImage
         src="http://127.0.0.1:5000/assets/images/"

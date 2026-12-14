@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useI18n } from '@/i18n'
 
 export function hasUsableImage(image: string | null | undefined): boolean {
   const value = (image ?? '').trim()
@@ -13,13 +14,14 @@ interface ProductImageProps {
 }
 
 export function ProductImage({ src, alt, className, fallbackClassName }: ProductImageProps) {
+  const { t } = useI18n()
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
 
   if (!hasUsableImage(src) || failedSrc === src) {
     return (
       <span
         role="img"
-        aria-label={alt.trim() ? `${alt} — tanpa gambar` : 'Tanpa gambar'}
+        aria-label={alt.trim() ? `${alt} — ${t('products.noImage').toLowerCase()}` : t('products.noImage')}
         className={fallbackClassName}
       >
         <svg

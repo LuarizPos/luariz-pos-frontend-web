@@ -3,6 +3,7 @@ import { Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { Outlet } from 'react-router-dom'
 import { AppSidebar } from '@/components/app-sidebar'
 import { Button } from '@/components/ui/button'
+import { useI18n } from '@/i18n'
 
 const SIDEBAR_KEY = 'luariz-sidebar-open'
 
@@ -15,6 +16,7 @@ function readSidebarOpen(): boolean {
 
 /** Layout halaman yang butuh login: sidebar kiri di desktop, menu atas di layar kecil. */
 export function AppLayout() {
+  const { t } = useI18n()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isSidebarOpen, setIsSidebarOpen] = useState(readSidebarOpen)
   const closeMobileMenu = () => setIsMobileOpen(false)
@@ -42,7 +44,7 @@ export function AppLayout() {
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={isSidebarOpen ? 'Sembunyikan sidebar' : 'Tampilkan sidebar'}
+            aria-label={isSidebarOpen ? t('common.hideSidebar') : t('common.showSidebar')}
             aria-expanded={isSidebarOpen}
             aria-controls="sidebar-desktop"
             onClick={toggleSidebar}
@@ -57,14 +59,14 @@ export function AppLayout() {
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={isMobileOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-label={isMobileOpen ? t('common.closeMenu') : t('common.openMenu')}
             aria-expanded={isMobileOpen}
             aria-controls="menu-mobile"
             onClick={() => setIsMobileOpen((open) => !open)}
           >
             {isMobileOpen ? <X /> : <Menu />}
           </Button>
-          <p className="text-lg font-semibold tracking-tight">LuarizPOS</p>
+          <p className="text-lg font-semibold tracking-tight">{t('app.name')}</p>
         </header>
 
         {/* HP: menu geser dari kiri */}
@@ -72,7 +74,7 @@ export function AppLayout() {
           <>
             <button
               type="button"
-              aria-label="Tutup menu"
+              aria-label={t('common.closeMenu')}
               className="fixed inset-0 z-40 bg-black/50 md:hidden"
               onClick={closeMobileMenu}
             />
@@ -86,7 +88,7 @@ export function AppLayout() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label="Tutup menu panel"
+                    aria-label={t('common.closeMenuPanel')}
                     onClick={closeMobileMenu}
                   >
                     <X />

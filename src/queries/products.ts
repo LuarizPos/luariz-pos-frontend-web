@@ -10,7 +10,7 @@ export function useProducts() {
   })
 }
 
-/** Produk terfilter per kategori (cache tetap sama, filter di sisi klien) */
+/** Products filtered by category (cached list, filtered client-side) */
 export function useProductsByCategory(id_category: number | null) {
   return useQuery({
     queryKey: ['products'],
@@ -45,7 +45,7 @@ export function useDeleteProduct() {
     mutationFn: (id: number) => deleteProduct(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
     onError: (error) => {
-      console.error(errorMessage(error, 'Gagal menghapus produk.'))
+      console.error(errorMessage(error, 'Could not delete the product.'))
     },
   })
 }
